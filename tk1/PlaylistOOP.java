@@ -47,40 +47,45 @@ class User {
 // ===== [Q2] class Admin | Najwa =====
 class Admin extends User {
 
-    //constructor untuk menginnisialisasi admin
+    // Constructor untuk menginisialisasi Admin
     public Admin(String nama) {
         super(nama);
     }
 
-    //method untuk menambahkan lagu kedalam array playlist
-    public int tambahLagu(Lagu[]playlist, int jumlahLagu, Lagu lagu) {
+    // Method untuk menambahkan lagu ke dalam array playlist
+    public int tambahLagu(Lagu[] playlist, int jumlahLagu, Lagu lagu) {
 
+        // Memeriksa apakah array masih memiliki ruang
         if (jumlahLagu < playlist.length) {
             playlist[jumlahLagu] = lagu;
 
             System.out.println("Lagu berhasil ditambahkan!");
-            return jumlahLagu;
-            
+            return jumlahLagu + 1;
         }
 
+        // Jika array penuh, jumlah lagu tidak berubah
+        System.out.println("Playlist sudah penuh!");
+        return jumlahLagu;
     }
 
-    //method untuk menampilkan seluruh lagu dalam playlist
+    // Method untuk menampilkan seluruh lagu dalam playlist
     public void tampilkanDaftarLagu(Lagu[] playlist, int jumlahLagu) {
 
         System.out.println("\n=== DAFTAR PLAYLIST ===");
-        for (int i = 0; i < jumlahLagu; i++ ) {
+
+        for (int i = 0; i < jumlahLagu; i++) {
             playlist[i].tampilkanInfo();
         }
     }
 
-    //implementasi polymorphism untuk admin
-    @Override 
+    // Implementasi polymorphism khusus untuk Admin
+    @Override
     public void tampilkanAkses() {
-        System.out.println("Admin" + getNama()
-            + "memiliki akses untuk mengelola playlist");
+        System.out.println("Admin " + getNama()
+                + " memiliki akses untuk mengelola playlist.");
     }
 }
+
 
 // ===== [Q2] class Member | Pandawa =====
 
