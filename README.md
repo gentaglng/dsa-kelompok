@@ -1,4 +1,4 @@
-# COSC6025 - Data Structures and Algorithm Analysis
+# COSC6025036 - Data Structures and Algorithm Analysis
 
 Repo tugas kelompok DSA.
 
