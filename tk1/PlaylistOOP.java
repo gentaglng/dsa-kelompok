@@ -13,7 +13,6 @@
  */
 
 import java.util.ArrayList;
-import java.util.Scanner;
 
 // ===== [Q1] class Lagu | Genta & Nita =====
 class Lagu {
@@ -73,20 +72,20 @@ class Lagu {
 // Parent class sebagai induk bagi Admin dan Member
 abstract class User {
 
-    //Atribut nama dibuat private untuk enkapsulasi
+    // Atribut nama dibuat private untuk enkapsulasi
     private String nama;
 
-    //Constructor untuk menginstal nama pengguna
+    // Constructor untuk menginisialisasi nama pengguna
     public User(String nama) {
         this.nama = nama;
     }
 
-    //Getter untuk mengambil nilai nama 
+    // Getter untuk mengambil nilai nama
     public String getNama() {
         return nama;
     }
 
-    //Setter untuk mengubah nilai nama
+    // Setter untuk mengubah nilai nama
     public void setNama(String nama) {
         this.nama = nama;
     }
@@ -140,6 +139,8 @@ class Admin extends User {
 
 // ===== [Q2] class Member | Pandawa =====
 class Member extends User {
+
+    // Constructor untuk menginisialisasi Member
     public Member(String nama) {
         super(nama);
     }
@@ -183,47 +184,61 @@ class Member extends User {
         System.out.println(
                 "\nMember "
                         + getNama()
-                        + " memiliki akses untuk menelusuri lagu pada playlist, melihat detail lagu tertentu dan menghitung durasi rata-rata durasi lagu."
-        );
+                        + " memiliki akses untuk menelusuri lagu pada playlist, melihat detail lagu tertentu dan menghitung rata-rata durasi lagu.");
     }
 }
 
-// ===== main program PlaylistOOP | Nita =====
+// ===== main program PlaylistOOP | Genta =====
 public class PlaylistOOP {
     public static void main(String[] args) {
-
-        // Untuk test. Sengaja saya tambahkan buat bantu2
+        // array untuk menyimpan kumpulan objek lagu, jumlahLagu mencatat slot yang
+        // sudah terisi
+        Lagu[] playlist = new Lagu[10];
         int jumlahLagu = 0;
-        Lagu[] playlist = new Lagu[999];
-        Admin admin = new Admin("admin");
-        Member memberX = new Member("Member X");
 
-        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu, new Lagu("Arjuna", "Artis A", 3.00));
-        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu, new Lagu("Mencari Cinta", "Artis B", 3.50));
-        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu, new Lagu("Cinta Melulu", "Artis C", 2.26));
+        Admin admin = new Admin("Genta");
+        Member member = new Member("Nita");
 
-        memberX.tampilkanAkses();
-        memberX.tampilkanDaftarLagu(playlist, jumlahLagu);
-
-        System.out.printf("Average durasi: %.2f\n", memberX.getAverageDurasi(playlist, jumlahLagu));
-
-        Scanner sc = new Scanner(System.in);
-        System.out.print("\nCari lagu: ");
-        String keyword = sc.nextLine();
-        sc.close();
-
-        ArrayList<Lagu> result = memberX.cariLagu(playlist, jumlahLagu, keyword);
-        System.out.printf("Hasil pencarian lagu dengan kata kunci `%s`:\n", keyword);
-
-        if (!result.isEmpty()) {
-            for (Lagu lagu : result) {
-                lagu.tampilkanInfo();
-            }
-        } else {
-            System.out.println("Lagu tidak ditemukan.");
+        // polymorphism: tampilkanAkses() dipanggil lewat referensi User,
+        // tapi hasilnya berbeda sesuai objek aslinya (Admin atau Member)
+        System.out.println("=== HAK AKSES ===");
+        User[] daftarUser = { admin, member };
+        for (User user : daftarUser) {
+            user.tampilkanAkses();
         }
 
-        System.out.println("\n\nTampilkan detail lagu ke-3:");
-        memberX.tampilkanDetailLagu(playlist, jumlahLagu, 2);
+        // admin menambahkan lagu ke playlist lalu melihat daftarnya
+        System.out.println("\n=== ADMIN MENAMBAH LAGU ===");
+        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu, new Lagu("Bertaut", "Nadin Amizah", 4.5));
+        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu, new Lagu("Hati-Hati di Jalan", "Tulus", 4.1));
+        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu, new Lagu("Sial", "Mahalini", 4.0));
+        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu, new Lagu("Kita Usahakan Rumah Itu", "Sal Priadi", 4.3));
+        admin.tampilkanDaftarLagu(playlist, jumlahLagu);
+
+        // member menelusuri lagu yang sudah ditambahkan admin
+        System.out.println("\n=== MEMBER MELIHAT PLAYLIST ===");
+        member.tampilkanDaftarLagu(playlist, jumlahLagu);
+
+        // member mencari lagu berdasarkan judul, satu yang ada dan satu yang tidak ada
+        String[] kataKunci = { "sial", "monokrom" };
+        for (String kunci : kataKunci) {
+            System.out.println("\n=== MEMBER MENCARI LAGU: " + kunci + " ===");
+            ArrayList<Lagu> hasil = member.cariLagu(playlist, jumlahLagu, kunci);
+            if (hasil.isEmpty()) {
+                System.out.println("Lagu tidak ditemukan.");
+            } else {
+                for (Lagu lagu : hasil) {
+                    lagu.tampilkanInfo();
+                }
+            }
+        }
+
+        // member melihat detail lagu tertentu berdasarkan urutan di playlist
+        System.out.println("\n=== MEMBER MELIHAT DETAIL LAGU KE-2 ===");
+        member.tampilkanDetailLagu(playlist, jumlahLagu, 1);
+
+        // member menghitung rata-rata durasi semua lagu
+        System.out.println("\n=== RATA-RATA DURASI ===");
+        System.out.printf("%.2f menit%n", member.getAverageDurasi(playlist, jumlahLagu));
     }
 }
