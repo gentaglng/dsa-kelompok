@@ -7,7 +7,7 @@
  *   2. Nita               - NIM: 2902869992
  *   3. Najwa              - NIM: 2902834396
  *   4. Pandawa            - NIM: 2702458061
- *   5. Reza               - NIM: ..........
+ *   5. Reza               - NIM: 2902843904
  *
  * Isi hanya bagian masing-masing.
  */
