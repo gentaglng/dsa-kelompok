@@ -99,7 +99,40 @@ public class PlaylistArray {
 
     // ===== [Q3] Sorting: urutkanLaguBerdasarkanDurasi | Najwa =====
     public void urutkanLaguBerdasarkanDurasi() {
+
+
+        //memeriksa apakah playlist masih kosong
+        if (jumlahLagu == 0) {
+            System.out.println("Playlist masih kosong.");
+            return;
+            
+        }
+
+        //bubbleshot berdasarkan durasi lagu
+       for (int i = 0; i < jumlahLagu - 1; i++) {
+        for (int j = 0; j < jumlahLagu - 1 - i; j++) {
+
+            if (playlist[j].getDurasi() > playlist[j + 1].getDurasi()) {
+
+                // Menukar posisi dua objek lagu.
+                Lagu temp = playlist[j];
+                playlist[j] = playlist[j + 1];
+                playlist[j + 1] = temp;
+            }
+        }
     }
+
+    System.out.println("\n=== Playlist Diurutkan Berdasarkan Durasi ===");
+
+    //Menampilkan hasil sorting
+    for (int i = 0; i <jumlahLagu; i++) {
+        System.out.println((i + 1) + ". ");
+        playlist[i].tampilkanInfo();
+    }
+
+    
+
+
 
     // ===== [Q1] Menu interaktif dan main program | Pandawa =====
     public static void main(String[] args) {
