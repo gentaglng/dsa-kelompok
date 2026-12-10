@@ -7,14 +7,13 @@
  *   2. Nita                 - NIM: 2902869992
  *   3. Najwa                - NIM: 2902834396
  *   4. Pandawa Bagus Sudewa - NIM: 2702458061
- *   5. Reza                 - NIM: 2902843904
+ *   5. Mohamad Reza         - NIM: 2902843904
  *
  * Isi hanya bagian masing-masing.
  */
 
 import java.util.Arrays;
 import java.util.InputMismatchException;
-import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 // ===== class Lagu (dari TK1) | Genta =====
@@ -104,7 +103,7 @@ public class PlaylistArray {
         playlist[6] = new Lagu("Ye Ye Ye", "Portura", 3.16);
         playlist[7] = new Lagu("33x", "Perunggu", 7.14);
         playlist[8] = new Lagu("My Favourite Game", "The Cardigans", 3.40);
-        playlist[9] = new Lagu("Kaiju", "sakanaction", 4.13);
+        playlist[9] = new Lagu("Kabar Bahagia", "Rumahsakit", 3.36);
     }
 
     // ===== [Q1] Traversal: tampilkanSemuaLagu | Pandawa =====
@@ -122,8 +121,38 @@ public class PlaylistArray {
     }
 
     // ===== [Q1] Insertion: tambahLagu | Reza =====
+    /**
+     * Menambahkan lagu baru ke dalam array playlist jika kapasitas masih tersedia,
+     * kemudian menampilkan daftar lagu terkini.
+     */
     public void tambahLagu() {
-        // TODO Tambah lagu baru
+        // 1. Cek kapasitas array terlebih dahulu sebelum meminta input lagu baru
+        if (jumlahLagu >= KAPASITAS) {
+            System.out.println("Playlist sudah penuh! Maksimal " + KAPASITAS + " lagu.");
+            return;
+        }
+
+        // 2. Membaca input judul lagu dari pengguna
+        System.out.print("Masukkan judul lagu : ");
+        String judul = scanner.nextLine();
+
+        // 3. Membaca input nama artis
+        System.out.print("Masukkan artis      : ");
+        String artis = scanner.nextLine();
+
+        // 4. Membaca input durasi lagu
+        System.out.print("Masukkan durasi (menit): ");
+        double durasi = scanner.nextDouble();
+
+        // 5. Membuat objek Lagu baru dan menyimpannya ke indeks terakhir yang tersedia
+        playlist[jumlahLagu] = new Lagu(judul, artis, durasi);
+        jumlahLagu++; // Menambah jumlah slot lagu yang terisi
+
+        System.out.println("Lagu berhasil ditambahkan!");
+
+        // 6. Menampilkan daftar lagu terkini setelah proses penambahan selesai
+        System.out.println("\nDaftar lagu saat ini:");
+        tampilkanSemuaLagu();
     }
 
     // ===== [Q1] Deletion: hapusLagu | Pandawa =====
