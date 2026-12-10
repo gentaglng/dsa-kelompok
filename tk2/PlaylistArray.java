@@ -151,7 +151,6 @@ public class PlaylistArray {
         System.out.println("Lagu berhasil ditambahkan!");
 
         // 6. Menampilkan daftar lagu terkini setelah proses penambahan selesai
-        System.out.println("\nDaftar lagu saat ini:");
         tampilkanSemuaLagu();
     }
 
