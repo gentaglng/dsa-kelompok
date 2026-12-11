@@ -2,12 +2,14 @@
  * Tugas Kelompok 2 - COSC6025036 Data Structures and Algorithm Analysis
  * Sistem Manajemen Playlist Musik (Operasi Array)
  *
+ * Kelas: TCCA - LEC
+ *
  * Anggota Kelompok:
  *   1. Genta Gilang Galuh   - NIM: 2902858603
- *   2. NITA OKTAVIANI       - NIM: 2902869992
- *   3. NAJWA NURAINI        - NIM: 2902834396
+ *   2. Nita Oktaviani       - NIM: 2902869992
+ *   3. Najwa Nuraini        - NIM: 2902834396
  *   4. Pandawa Bagus Sudewa - NIM: 2702458061
- *   5. MOHAMAD REZA         - NIM: 2902843904
+ *   5. Mohamad Reza         - NIM: 2902843904
  */
 
 import java.util.Arrays;
