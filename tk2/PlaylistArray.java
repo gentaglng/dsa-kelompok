@@ -214,7 +214,40 @@ public class PlaylistArray {
 
     // ===== [Q3] Sorting: urutkanLaguBerdasarkanDurasi | Najwa =====
     public void urutkanLaguBerdasarkanDurasi() {
+
+         // mxemeriksa apakah playlist kosong
+        if (jumlahLagu == 0) {
+            System.out.println("Playlist masih kosong.");
+            return;
+        }
+
+        // menampilkan playlist sebelum diurutkan
+        System.out.println("\n=== Playlist Sebelum Diurutkan ===");
+        tampilkanSemuaLagu();
+
+        // bubble sort  berdasarkan durasi secara ascending
+        for (int i = 0; i < jumlahLagu - 1; i++) {
+            for (int j = 0; j < jumlahLagu - 1 - i; j++) {
+
+                if (playlist[j].getDurasi() > playlist[j + 1].getDurasi()) {
+
+                    // menukar posisi dua objek pada lagu
+                    Lagu temp = playlist[j];
+                    playlist[j] = playlist[j + 1];
+                    playlist[j + 1] = temp;
+                }
+            }
+        }
+
+        // menampilkan playlist setelah diurutkan
+        System.out.println("\n=== Playlist Setelah Diurutkan ===");
+        tampilkanSemuaLagu();
+
+
     }
+    
+
+
 
     // ===== [Q1] Menu interaktif dan main program | Pandawa =====
     /**
