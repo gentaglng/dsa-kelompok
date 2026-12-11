@@ -4,12 +4,10 @@
  *
  * Anggota Kelompok:
  *   1. Genta Gilang Galuh   - NIM: 2902858603
- *   2. Nita                 - NIM: 2902869992
- *   3. Najwa                - NIM: 2902834396
+ *   2. NITA OKTAVIANI       - NIM: 2902869992
+ *   3. NAJWA NURAINI        - NIM: 2902834396
  *   4. Pandawa Bagus Sudewa - NIM: 2702458061
- *   5. Mohamad Reza         - NIM: 2902843904
- *
- * Isi hanya bagian masing-masing.
+ *   5. MOHAMAD REZA         - NIM: 2902843904
  */
 
 import java.util.Arrays;
@@ -79,31 +77,26 @@ public class PlaylistArray {
     private static final int KAPASITAS = 10;
 
     // Array statis penyimpan objek lagu dan jumlah slot yang sudah terisi.
-    private Lagu[] playlist =  new Lagu[KAPASITAS];
+    private Lagu[] playlist = new Lagu[KAPASITAS];
     private int jumlahLagu = 0;
 
     private static WithValidationScanner scanner = new WithValidationScanner(new Scanner(System.in));
 
     /**
-     * Constructor: mengosongkan array playlist lalu mengisi sepuluh lagu contoh
-     * sehingga seluruh slot array terisi dari awal.
+     * Constructor: mengosongkan array playlist lalu mengisi beberapa lagu contoh.
+     * Sebagian slot sengaja dibiarkan kosong agar fitur tambah lagu bisa dicoba.
      */
     public PlaylistArray() {
         Arrays.fill(playlist, null);
 
-        // Data awal, hapus atau komen jika tidak diperlukan
-        // Semua slot terisi, jadi jumlah lagu disamakan dengan kapasitas array
-        jumlahLagu = KAPASITAS;
+        // Data awal playlist, 6 dari 10 slot terisi
         playlist[0] = new Lagu("Perfect", "Ed Sheeran", 4.23);
         playlist[1] = new Lagu("Shivers", "Ed Sheeran", 3.50);
         playlist[2] = new Lagu("Fatalis", "Barasuara", 4.05);
-        playlist[3] = new Lagu("Merayakan Fana", "Barasuara", 4.46);
-        playlist[4] = new Lagu("Horizon", "Glass Beams", 0.42);
-        playlist[5] = new Lagu("Mahal", "Glass Beams", 3.21);
-        playlist[6] = new Lagu("Ye Ye Ye", "Portura", 3.16);
-        playlist[7] = new Lagu("33x", "Perunggu", 7.14);
-        playlist[8] = new Lagu("My Favourite Game", "The Cardigans", 3.40);
-        playlist[9] = new Lagu("Kabar Bahagia", "Rumahsakit", 3.36);
+        playlist[3] = new Lagu("Horizon", "Glass Beams", 0.42);
+        playlist[4] = new Lagu("33x", "Perunggu", 7.14);
+        playlist[5] = new Lagu("Kabar Bahagia", "Rumahsakit", 3.36);
+        jumlahLagu = 6;
     }
 
     // ===== [Q1] Traversal: tampilkanSemuaLagu | Pandawa =====
@@ -114,7 +107,7 @@ public class PlaylistArray {
     public void tampilkanSemuaLagu() {
         System.out.print("\nDaftar lagu saat ini:");
         for (int i = 0; i < jumlahLagu; i++) {
-            System.out.printf("\n%d. %s", i+1, playlist[i].toString());
+            System.out.printf("\n%d. %s", i + 1, playlist[i].toString());
         }
         System.out.print("\n--------------------------");
         System.out.printf("\nJumlah Lagu : %d\n", jumlahLagu);
@@ -172,7 +165,7 @@ public class PlaylistArray {
         // Telusuri seluruh lagu untuk mencari indeks judul yang cocok
         for (int i = 0; i < jumlahLagu; i++) {
             if (playlist[i].getJudul().equalsIgnoreCase(judul)) {
-                // Simpan indeks yang cocok laku hentikan pencarian
+                // Simpan indeks yang cocok lalu hentikan pencarian
                 idxLagu = i;
                 break;
             }
@@ -183,7 +176,7 @@ public class PlaylistArray {
             // Menggeser elemen-elemen setelah posisi penghapusan
             jumlahLagu--;
             for (int i = idxLagu; i < jumlahLagu; i++) {
-                playlist[i] = playlist[i+1];
+                playlist[i] = playlist[i + 1];
             }
             // Kosongkan slot sisa agar tidak ada referensi lagu lama yang tertinggal
             Arrays.fill(playlist, jumlahLagu, KAPASITAS, null);
@@ -213,9 +206,12 @@ public class PlaylistArray {
     }
 
     // ===== [Q3] Sorting: urutkanLaguBerdasarkanDurasi | Najwa =====
+    /**
+     * Mengurutkan lagu berdasarkan durasi dari yang terpendek (ascending)
+     * menggunakan bubble sort, lalu menampilkan daftar sebelum dan sesudahnya.
+     */
     public void urutkanLaguBerdasarkanDurasi() {
-
-         // mxemeriksa apakah playlist kosong
+        // memeriksa apakah playlist kosong
         if (jumlahLagu == 0) {
             System.out.println("Playlist masih kosong.");
             return;
@@ -225,7 +221,7 @@ public class PlaylistArray {
         System.out.println("\n=== Playlist Sebelum Diurutkan ===");
         tampilkanSemuaLagu();
 
-        // bubble sort  berdasarkan durasi secara ascending
+        // bubble sort berdasarkan durasi secara ascending
         for (int i = 0; i < jumlahLagu - 1; i++) {
             for (int j = 0; j < jumlahLagu - 1 - i; j++) {
 
@@ -242,12 +238,7 @@ public class PlaylistArray {
         // menampilkan playlist setelah diurutkan
         System.out.println("\n=== Playlist Setelah Diurutkan ===");
         tampilkanSemuaLagu();
-
-
     }
-    
-
-
 
     // ===== [Q1] Menu interaktif dan main program | Pandawa =====
     /**
@@ -294,6 +285,7 @@ public class PlaylistArray {
                     continueAction();
                     break;
                 case 6:
+                    System.out.println("\nTerima kasih, program selesai.");
                     exit = true;
                     break;
                 default:
@@ -321,12 +313,12 @@ public class PlaylistArray {
      * Menunggu pengguna menekan Enter sebelum kembali ke menu.
      */
     private static void continueAction() {
-        System.out.println("\nPress Enter to continue...");
+        System.out.println("\nTekan Enter untuk melanjutkan...");
         scanner.nextLine();
     }
 }
 
-//region UTILITIES
+// region UTILITIES
 /**
  * Pembungkus Scanner dengan validasi input.
  * Setiap method membaca masukan pengguna berulang kali sampai nilai
@@ -405,11 +397,11 @@ class WithValidationScanner {
             try {
                 line = Double.parseDouble(scanner.nextLine());
                 exit = true;
-            }  catch (InputMismatchException | NumberFormatException e) {
+            } catch (InputMismatchException | NumberFormatException e) {
                 System.out.println("Input tidak valid!");
             }
             scanner.reset();
-        }  while (!exit);
+        } while (!exit);
         return line;
     }
 
@@ -423,4 +415,4 @@ class WithValidationScanner {
         scanner.close();
     }
 }
-//endregion UTILITIES
+// endregion UTILITIES
